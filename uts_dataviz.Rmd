@@ -1,0 +1,72 @@
+---
+title: "UTS Visualisasi Data"
+author: "Cahyo Ersa Syaputra - RPL"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: united
+---
+
+```{r setup, include=FALSE}
+
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE) 
+
+
+library(tidyverse)
+library(scales) 
+library(readxl)
+
+
+data_uts <- read_excel("Dataset UTS (1).xlsx")
+
+soal_1_plot <- data_uts %>%
+  ggplot(aes(x = gdpPercap, y = lifeExp, color = continent, size = pop)) +
+  geom_point(alpha = 0.7) +
+  scale_x_log10(labels = scales::dollar) +
+  scale_size(range = c(1, 15), labels = scales::comma) + 
+  labs(
+    title = "Hubungan Pendapatan dan Harapan Hidup Global (1952-2007)",
+    subtitle = "Ukuran Titik = Populasi | Warna = Benua | Sumbu X = Logaritmik",
+    x = "Pendapatan Per Kapita (GDP per Cap) [Skala Log]",
+    y = "Harapan Hidup (Tahun)",
+    color = "Benua",
+    size = "Populasi"
+  ) +
+  theme_minimal() +
+  theme(plot.title = element_text(face = "bold"))
+
+soal_2_plot <- soal_1_plot + 
+  facet_wrap(~ continent, scales = "free_x") +
+  labs(
+    title = "Perbandingan Hubungan Pendapatan dan Harapan Hidup Berdasarkan Benua (Faceting)"
+  )
+```
+# Analisis Visualisasi Data Global
+
+## Soal 1: scatter plot antara pendapatan perkapita(gdpPercap) dan harapan hidup(lifeExp)
+
+
+```{r soal1_tampil, fig.width=9, fig.height=6, results='asis', echo=FALSE}
+plot(soal_1_plot)
+```
+
+##  Interpretasi Soal 1
+
+Terdapat korelasi positif yang kuat antara Pendapatan per Kapita dan Harapan Hidup.
+Peningkatan pendapatan di negara miskin menghasilkan dampak kenaikan harapan hidup yang lebih signifikan. Negara-negara dengan populasi terbesar cenderung berada di rentang pendapatan menengah ke bawah.
+
+# Soal 2: Scatter Plot yang Dipisah Berdasarkan Benua (Faceting)
+
+```{r soal2_tampil, fig.width=10, fig.height=7, results='asis', echo=FALSE}
+plot(soal_2_plot)
+```
+
+## Interpretasi Soal 2
+
+Pola korelasi positif konsisten di semua benua.
+
+Level Absolut data sangat berbeda: Eropa dan Oceania di level tertinggi, Afrika di level terendah.
+
+Asia menunjukkan keragaman tertinggi (heterogen).
